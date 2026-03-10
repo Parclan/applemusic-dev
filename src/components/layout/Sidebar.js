@@ -1,5 +1,6 @@
 import React from 'react';
-import { Search, Home, Radio, Music, ExternalLink, Menu } from 'lucide-react';
+import { Search, Home, Radio, ExternalLink } from 'lucide-react';
+import music from '../../assets/logo.png';
 
 /**
  * Componente que renderiza la barra de navegación lateral.
@@ -86,7 +87,7 @@ export default function Sidebar({ isOpen, onClose }) {
 
                 {/* Enlace para abrir la App Nativa */}
                 <button className="flex items-center justify-center gap-2 px-4 py-2.5 bg-black/5 dark:bg-white/[0.05] hover:bg-black/10 dark:hover:bg-white/[0.1] rounded-md text-[#fa2d48] font-medium text-[13px] transition-colors cursor-pointer w-full mt-4">
-                    <Music size={14} />
+                    <img src={music} alt="Music" className="w-4 h-4" />
                     <span>Abrir en Música</span>
                     <ExternalLink size={12} className="opacity-70" />
                 </button>

@@ -1,4 +1,6 @@
 import React from 'react';
+import logoLight from '../../assets/music-white.png';
+import logoDark from '../../assets/music-dark.png';
 import { Shuffle, SkipBack, Play, SkipForward, RefreshCw, Volume2, User, Sun, Moon } from 'lucide-react';
 
 /**
@@ -29,10 +31,7 @@ export default function TopBar({ sidebarOpen, setSidebarOpen, volume, setVolume,
                     </svg>
                 </button>
                 <div className="flex items-center gap-1.5 cursor-pointer text-black dark:text-white transition-colors">
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-                        <path d="M10 1.5C5.3 1.5 1.5 5.3 1.5 10S5.3 18.5 10 18.5 18.5 14.7 18.5 10 14.7 1.5 10 1.5zm3.2 5.5l-4.5 1.3v4.4c-.3-.1-.7-.2-1.1-.2-1.1 0-2 .7-2 1.6s.9 1.6 2 1.6 2-.7 2-1.6V9.4l3.6-1V11c-.3-.1-.7-.2-1.1-.2-1.1 0-2 .7-2 1.6s.9 1.6 2 1.6 2-.7 2-1.6V7l-1 .1z" />
-                    </svg>
-                    <span className="font-semibold text-[16px] tracking-tight">Music</span>
+                    <img src={isDark ? logoLight : logoDark} alt="Music" width={100} height={100} className='p-2' />
                 </div>
             </div>
 
