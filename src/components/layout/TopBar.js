@@ -1,7 +1,7 @@
 import React from 'react';
 import logoLight from '../../assets/music-white.png';
 import logoDark from '../../assets/music-dark.png';
-import { Shuffle, SkipBack, Play, SkipForward, RefreshCw, Volume2, User, Sun, Moon } from 'lucide-react';
+import { Shuffle, SkipBack, Play, Pause, SkipForward, RefreshCw, Volume2, User, Sun, Moon } from 'lucide-react';
 
 /**
  * Barra superior de navegación y controles de reproducción (TopBar).
@@ -13,9 +13,9 @@ import { Shuffle, SkipBack, Play, SkipForward, RefreshCw, Volume2, User, Sun, Mo
  * @param {Function} props.setVolume - Función para actualizar el nivel del volumen.
  * @returns {JSX.Element} Cabecera principal fija en la parte superior.
  */
-export default function TopBar({ sidebarOpen, setSidebarOpen, volume, setVolume, isDark, toggleTheme }) {
+export default function TopBar({ sidebarOpen, setSidebarOpen, volume, setVolume, isDark, toggleTheme, isPlaying, togglePlay }) {
     return (
-        <header className="h-14 bg-white/95 dark:bg-[#1e1e1e]/95 backdrop-blur-md border-b border-black/5 dark:border-white/[0.08] flex items-center justify-between px-4 flex-shrink-0 z-20 sticky top-0 transition-colors duration-300">
+        <header className="font-apple h-14 bg-white/95 dark:bg-[#1e1e1e]/95 backdrop-blur-md border-b border-black/5 dark:border-white/[0.08] flex items-center justify-between px-4 flex-shrink-0 z-20 sticky top-0 transition-colors duration-300">
 
             {/* Izquierda – Botón menú móvil y Logo */}
             <div className="flex items-center gap-3 min-w-[140px]">
@@ -42,9 +42,14 @@ export default function TopBar({ sidebarOpen, setSidebarOpen, volume, setVolume,
 
                 <button
                     className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 flex items-center justify-center transition-colors shadow-sm cursor-pointer"
-                    aria-label="Reproducir"
+                    aria-label={isPlaying ? "Pausar" : "Reproducir"}
+                    onClick={togglePlay}
                 >
-                    <Play size={18} fill="currentColor" className="ml-1" />
+                    {isPlaying ? (
+                        <Pause size={18} fill="currentColor" />
+                    ) : (
+                        <Play size={18} fill="currentColor" className="ml-1" />
+                    )}
                 </button>
 
                 <SkipForward size={18} fill="currentColor" className="text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white cursor-pointer transition-colors" />

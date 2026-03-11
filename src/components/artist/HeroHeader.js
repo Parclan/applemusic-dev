@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, MoreHorizontal } from 'lucide-react';
+import { Play, Pause, MoreHorizontal } from 'lucide-react';
 import banner from '../../assets/img-1.jpg';
 
 /**
@@ -9,9 +9,9 @@ import banner from '../../assets/img-1.jpg';
  * @param {string} props.artistName - Nombre del artista mostrado en grande.
  * @returns {JSX.Element} Banner imitando la estética oscura del perfil de artista.
  */
-export default function HeroHeader({ artistName = "BASSYY" }) {
+export default function HeroHeader({ artistName = "BASSYY", isPlaying, togglePlay }) {
     return (
-        <section className="relative w-full h-[60vh] min-h-[400px] overflow-hidden bg-[#000000] flex-shrink-0 group">
+        <section className="font-apple relative w-full h-[60vh] min-h-[400px] overflow-hidden bg-[#000000] flex-shrink-0 group">
 
             {/* Imagen de fondo del artista */}
             <img
@@ -30,9 +30,14 @@ export default function HeroHeader({ artistName = "BASSYY" }) {
                 <div className="flex items-center gap-3">
                     <button
                         className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#fa2d48] text-white flex items-center justify-center hover:scale-105 hover:bg-[#ff3b55] transition-all cursor-pointer shadow-lg shadow-[#fa2d48]/20"
-                        aria-label={`Reproducir éxitos de ${artistName}`}
+                        aria-label={isPlaying ? `Pausar éxitos de ${artistName}` : `Reproducir éxitos de ${artistName}`}
+                        onClick={togglePlay}
                     >
-                        <Play size={18} fill="white" className="ml-1" />
+                        {isPlaying ? (
+                            <Pause size={18} fill="white" />
+                        ) : (
+                            <Play size={18} fill="white" className="ml-1" />
+                        )}
                     </button>
 
                     <h1 className="text-3xl md:text-[40px] font-bold tracking-normal text-white drop-shadow-md">

@@ -39,14 +39,14 @@ export default function Sidebar({ isOpen, onClose }) {
 
             {/* Contenedor principal de la Barra Lateral */}
             <aside className={`
-        ${isOpen ? "translate-x-0" : "-translate-x-full"}
-        md:translate-x-0
-        fixed md:relative z-30 md:z-10
-        w-[240px] h-[calc(100vh-56px)] md:h-full 
-        bg-[#f9f9fb] dark:bg-[#1e1e1e] border-r border-black/5 dark:border-white/[0.08]
-        flex flex-col gap-2 p-3 flex-shrink-0
-        transition-all duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]
-      `}>
+                font-apple ${isOpen ? "translate-x-0" : "-translate-x-full"}
+                md:translate-x-0
+                fixed md:relative z-30 md:z-10
+                w-[240px] h-[calc(100vh-56px)] md:h-full 
+                bg-[#f9f9fb] dark:bg-[#1e1e1e] border-r border-black/5 dark:border-white/[0.08]
+                flex flex-col gap-2 p-3 flex-shrink-0
+                transition-all duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]
+            `}>
 
                 {/* Barra de Búsqueda */}
                 <div className="relative mb-3 group">
@@ -87,7 +87,7 @@ export default function Sidebar({ isOpen, onClose }) {
 
                 {/* Enlace para abrir la App Nativa */}
                 <button className="flex items-center justify-center gap-2 px-4 py-2.5 bg-black/5 dark:bg-white/[0.05] hover:bg-black/10 dark:hover:bg-white/[0.1] rounded-md text-[#fa2d48] font-medium text-[13px] transition-colors cursor-pointer w-full mt-4">
-                    <img src={music} alt="Music" className="w-4 h-4" />
+                    <img src={music} alt="Music" className="w-6 h-6" />
                     <span>Abrir en Música</span>
                     <ExternalLink size={12} className="opacity-70" />
                 </button>

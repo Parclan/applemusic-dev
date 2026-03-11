@@ -7,17 +7,17 @@ import React from 'react';
  */
 export default function BottomBanner() {
     return (
-        <div className="bg-gradient-to-r from-[#e02020] to-[#fa2d48] px-4 md:px-8 py-3 flex flex-col sm:flex-row items-center justify-between flex-shrink-0 gap-3 md:gap-6 relative overflow-hidden z-20">
+        <div className="font-apple bg-gradient-to-r from-[#e02020] to-[#fa2d48] px-4 md:px-8 py-3 flex flex-col sm:flex-row items-center justify-between flex-shrink-0 gap-3 md:gap-6 relative overflow-hidden z-20">
 
             {/* Patrón de fondo opcional (brillo sutil) */}
             <div className="absolute inset-0 bg-white opacity-[0.03] transform rotate-12 scale-150 translate-y-1/2 pointer-events-none" />
 
             {/* Textos del banner */}
             <div className="min-w-0 flex-1 text-center sm:text-left z-10 w-full">
-                <p className="text-[14px] md:text-[15px] font-bold text-white tracking-tight leading-snug">
+                <p className="text-sm md:text-lg font-bold text-white tracking-tight leading-snug">
                     Obtén más de 100 millones de canciones gratis durante 1 mes
                 </p>
-                <p className="text-[12px] md:text-[13px] text-white/90 mt-0.5 hidden sm:block">
+                <p className="text-sm md:text-sm text-white/90 mt-0.5 hidden sm:block">
                     Además, tendrás tu biblioteca musical completa en todos tus dispositivos. 1 mes gratis, luego $ 16.900 al mes.
                 </p>
             </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import ExplicitBadge from '../ui/ExplicitBadge';
 import { Play } from 'lucide-react';
+import NuevaLuna from '../../assets/img-2.jpg';
 
 /**
  * Sección que destaca el último lanzamiento del artista.
@@ -9,7 +10,7 @@ import { Play } from 'lucide-react';
  */
 export default function LatestRelease() {
     return (
-        <section className="lg:w-64 xl:w-72 flex-shrink-0 group">
+        <section className="font-apple lg:w-64 xl:w-72 flex-shrink-0 group">
             <h2 className="text-[17px] font-bold mb-3.5 text-black dark:text-white tracking-tight flex items-center justify-between transition-colors">
                 Último lanzamiento
             </h2>
@@ -20,9 +21,7 @@ export default function LatestRelease() {
                 <div className="relative w-24 h-24 sm:w-32 sm:h-32 lg:w-full lg:h-auto lg:aspect-square flex-shrink-0 rounded-lg overflow-hidden bg-gradient-to-br from-[#1a1a1a] via-[#3d1e1e] to-[#731010] shadow-md group">
                     <div className="absolute inset-0 flex items-center justify-center">
                         {/* Texto abstracto para simular álbum real si no hay img */}
-                        <span className="text-white/30 font-serif italic text-2xl lg:text-4xl font-bold tracking-widest px-2 text-center drop-shadow-lg">
-                            NUEVA<br />LUNA
-                        </span>
+                        <img src={NuevaLuna} alt="" />
                     </div>
 
                     {/* Overlay de hover imitando Apple Music */}

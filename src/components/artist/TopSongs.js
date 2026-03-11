@@ -20,11 +20,11 @@ const MOCK_TOP_SONGS = [
  * 
  * @returns {JSX.Element} Cuadrícula (grid) o lista con las filas de canciones.
  */
-export default function TopSongs() {
+export default function TopSongs({ togglePlay }) {
     const [hoveredSongId, setHoveredSongId] = useState(null);
 
     return (
-        <section className="flex-1 min-w-0">
+        <section className="font-apple flex-1 min-w-0">
             <h2 className="text-[17px] font-bold mb-3.5 flex items-center group cursor-pointer text-black dark:text-white w-max transition-colors">
                 Top canciones
                 <ChevronRight size={18} className="text-black/40 dark:text-white/40 group-hover:text-black dark:group-hover:text-white transition-colors ml-0.5" />
@@ -38,6 +38,7 @@ export default function TopSongs() {
                         hovered={hoveredSongId === song.id}
                         onHover={() => setHoveredSongId(song.id)}
                         onLeave={() => setHoveredSongId(null)}
+                        onClick={togglePlay}
                     />
                 ))}
             </div>
