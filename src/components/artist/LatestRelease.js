@@ -15,7 +15,7 @@ export default function LatestRelease() {
                 Último lanzamiento
             </h2>
 
-            <div className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-center gap-4 bg-white dark:bg-[#252525] hover:bg-black/5 dark:hover:bg-[#2c2c2e] p-4 rounded-xl transition-colors cursor-pointer border border-black/5 dark:border-white/[0.05] shadow-sm dark:shadow-none">
+            <div className="flex flex-row sm:flex-row lg:flex-col items-center lg:items-center gap-4 bg-white dark:bg-[#252525] hover:bg-black/5 dark:hover:bg-[#2c2c2e] p-3 md:p-4 rounded-xl transition-colors cursor-pointer border border-black/5 dark:border-white/[0.05] shadow-sm dark:shadow-none">
 
                 {/* Portada del Álbum Placeholder (Representando "Nueva Luna") */}
                 <div className="relative w-24 h-24 sm:w-32 sm:h-32 lg:w-full lg:h-auto lg:aspect-square flex-shrink-0 rounded-lg overflow-hidden bg-gradient-to-br from-[#1a1a1a] via-[#3d1e1e] to-[#731010] shadow-md group">

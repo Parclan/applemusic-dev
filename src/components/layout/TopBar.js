@@ -13,7 +13,7 @@ import { Sun, Moon, User } from 'lucide-react';
  */
 export default function TopBar({ sidebarOpen, setSidebarOpen, isDark, toggleTheme }) {
     return (
-        <header className="font-apple h-14 bg-white/95 dark:bg-[#1e1e1e]/95 backdrop-blur-md border-b border-black/5 dark:border-white/[0.08] flex items-center justify-between px-4 flex-shrink-0 z-20 sticky top-0 transition-colors duration-300">
+        <header className="font-apple h-14 bg-white/95 dark:bg-[#1e1e1e]/95 backdrop-blur-md border-b border-black/5 dark:border-white/[0.08] flex items-center justify-between px-4 flex-shrink-0 z-50 fixed top-0 left-0 right-0 w-full transition-colors duration-300">
 
             {/* Izquierda – Botón menú móvil y Logo */}
             <div className="flex items-center gap-3 min-w-[120px] md:min-w-[140px]">

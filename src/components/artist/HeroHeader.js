@@ -11,7 +11,7 @@ import banner from '../../assets/img-1.jpg';
  */
 export default function HeroHeader({ artistName = "BASSYY", isPlaying, togglePlay }) {
     return (
-        <section className="font-apple relative w-full h-[60vh] min-h-[400px] overflow-hidden bg-[#000000] flex-shrink-0 group">
+        <section className="font-apple relative w-full h-[50vh] md:h-[60vh] min-h-[300px] md:min-h-[400px] overflow-hidden bg-[#000000] flex-shrink-0 group">
 
             {/* Imagen de fondo del artista */}
             <img
@@ -40,7 +40,7 @@ export default function HeroHeader({ artistName = "BASSYY", isPlaying, togglePla
                         )}
                     </button>
 
-                    <h1 className="text-3xl md:text-[40px] font-bold tracking-normal text-white drop-shadow-md">
+                    <h1 className="text-2xl md:text-[40px] font-bold tracking-normal text-white drop-shadow-md">
                         {artistName}
                     </h1>
                 </div>

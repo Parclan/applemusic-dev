@@ -44,7 +44,6 @@ export default function TopSongs({ togglePlay, currentTrack }) {
                         key={song.id}
                         song={song}
                         active={currentTrack?.id === song.id}
-                        onClick={() => togglePlay(song)}
                         hovered={hoveredSongId === song.id}
                         onHover={() => setHoveredSongId(song.id)}
                         onLeave={() => setHoveredSongId(null)}

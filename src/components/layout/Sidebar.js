@@ -42,7 +42,8 @@ export default function Sidebar({ isOpen, onClose }) {
                 font-apple ${isOpen ? "translate-x-0" : "-translate-x-full"}
                 md:translate-x-0
                 fixed md:relative z-30 md:z-10
-                w-[240px] h-[calc(100vh-56px)] md:h-full 
+                w-[240px] h-[calc(100dvh-56px)] md:h-full 
+                top-14 left-0
                 bg-[#f9f9fb] dark:bg-[#1e1e1e] border-r border-black/5 dark:border-white/[0.08]
                 flex flex-col gap-2 p-3 flex-shrink-0
                 transition-all duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]

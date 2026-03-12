@@ -95,7 +95,7 @@ export default function AppleMusic() {
 
   return (
     <div className={`${isDark ? "dark" : ""}`}>
-      <div className="flex flex-col h-screen bg-white dark:bg-[#1c1c1e] text-[#111] dark:text-white overflow-hidden select-none font-apple transition-colors duration-300">
+      <div className="flex flex-col h-screen bg-white dark:bg-[#1c1c1e] text-[#111] dark:text-white overflow-hidden select-none font-apple transition-colors duration-300 pt-14 pb-[72px] md:pb-16">
 
         {/* Barra superior compartida */}
         <TopBar

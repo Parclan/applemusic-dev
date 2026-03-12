@@ -29,7 +29,7 @@ export default function BottomPlayer({
     );
 
     return (
-        <div className="h-[72px] md:h-16 bg-white/80 dark:bg-[#1e1e1e]/80 backdrop-blur-xl border-t border-black/5 dark:border-white/[0.08] flex items-center px-4 md:px-6 z-40 sticky bottom-0 font-apple transition-all">
+        <div className="h-[72px] md:h-16 bg-white/80 dark:bg-[#1e1e1e]/80 backdrop-blur-xl border-t border-black/5 dark:border-white/[0.08] flex items-center px-4 md:px-6 z-50 fixed bottom-0 left-0 right-0 w-full font-apple transition-all">
 
             {/* Barra de Progreso Superior */}
             <div className="absolute top-0 left-0 w-full h-0.5 bg-black/5 dark:bg-white/10 overflow-hidden">

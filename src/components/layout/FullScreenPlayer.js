@@ -25,7 +25,7 @@ export default function FullScreenPlayer({
     const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
 
     return (
-        <div className="fixed inset-0 z-[100] bg-[#0c0c0c] text-white overflow-hidden font-apple animate-in slide-in-from-bottom duration-500 flex flex-col items-center">
+        <div className="fixed inset-0 z-[100] bg-[#0c0c0c] text-white overflow-y-auto font-apple animate-in slide-in-from-bottom duration-500 flex flex-col items-center">
 
             {/* Fondo Ambiance Pulsante */}
             <div className="absolute inset-0 z-0 scale-125">
@@ -53,7 +53,7 @@ export default function FullScreenPlayer({
             </div>
 
             {/* Contenedor de Contenido Principal (Scrollable en móviles si es necesario) */}
-            <div className="flex-1 w-full max-w-lg md:max-w-6xl z-10 flex flex-col md:flex-row items-center justify-center px-8 pb-12 gap-8 md:gap-16">
+            <div className="flex-1 w-full max-w-lg md:max-w-6xl z-10 flex flex-col md:flex-row items-center justify-center px-6 md:px-8 pb-10 md:pb-12 gap-8 md:gap-16">
 
                 {/* Portada - Dinámica */}
                 <div className="w-full aspect-square md:w-[480px] rounded-2xl md:rounded-3xl shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] overflow-hidden transition-all duration-700 hover:scale-[1.02]">
@@ -107,7 +107,7 @@ export default function FullScreenPlayer({
 
                             <button
                                 onClick={togglePlay}
-                                className="w-20 h-20 md:w-24 md:h-24 bg-white text-black rounded-full flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-xl"
+                                className="w-16 h-16 md:w-24 md:h-24 bg-white text-black rounded-full flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-xl"
                             >
                                 {isPlaying ? <Pause size={36} fill="currentColor" stroke="none" /> : <Play size={36} fill="currentColor" stroke="none" className="ml-1" />}
                             </button>
