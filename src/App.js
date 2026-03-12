@@ -95,7 +95,7 @@ export default function AppleMusic() {
 
   return (
     <div className={`${isDark ? "dark" : ""}`}>
-      <div className="flex flex-col h-screen bg-white dark:bg-[#1c1c1e] text-[#111] dark:text-white overflow-hidden select-none font-apple transition-colors duration-300 pt-14 pb-[72px] md:pb-16">
+      <div className="min-h-screen bg-white dark:bg-[#1c1c1e] text-[#111] dark:text-white select-none font-apple transition-colors duration-300 pt-14 pb-[72px] md:pb-16">
 
         {/* Barra superior compartida */}
         <TopBar
@@ -110,7 +110,7 @@ export default function AppleMusic() {
         />
 
         {/* Contenedor divisor para Sidebar y Main */}
-        <div className="flex flex-1 overflow-hidden relative">
+        <div className="flex relative">
 
           {/* Menú Lateral */}
           <Sidebar
@@ -119,7 +119,7 @@ export default function AppleMusic() {
           />
 
           {/* Contenido Principal (Perfil de Artista) */}
-          <main className="flex-1 overflow-y-auto bg-[#f0f0f5] dark:bg-[#1a1a1c] transition-colors duration-300">
+          <main className="flex-1 bg-[#f0f0f5] dark:bg-[#1a1a1c] transition-colors duration-300">
 
             <HeroHeader artistName="BASSYY" isPlaying={isPlaying} togglePlay={() => togglePlay(currentTrack || { title: "Song", artist: "Artist", bg: musicFile })} />
 
