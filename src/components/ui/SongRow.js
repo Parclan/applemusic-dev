@@ -13,13 +13,13 @@ import ExplicitBadge from './ExplicitBadge';
  * @param {Function} props.onLeave - Función que se ejecuta al retirar el ratón (mouseleave).
  * @returns {JSX.Element} Fila interactiva de la canción.
  */
-export default function SongRow({ song, hovered, onHover, onLeave, onClick }) {
+export default function SongRow({ song, hovered, onHover, onLeave, onClick, active }) {
     return (
         <div
             onMouseEnter={onHover}
             onMouseLeave={onLeave}
             onClick={onClick}
-            className={`flex items-center gap-3 p-1.5 rounded-lg cursor-pointer transition-colors duration-200 ${hovered ? "bg-black/5 dark:bg-white/[0.08]" : "hover:bg-black/5 dark:hover:bg-white/[0.04]"}`}
+            className={`flex items-center gap-3 p-1.5 rounded-lg cursor-pointer transition-colors duration-200 ${active ? "bg-black/10 dark:bg-white/[0.15]" : hovered ? "bg-black/5 dark:bg-white/[0.08]" : "hover:bg-black/5 dark:hover:bg-white/0.04"}`}
         >
             <AlbumThumb bg={song.bg} />
 

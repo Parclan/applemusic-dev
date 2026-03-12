@@ -60,6 +60,19 @@ export default function Sidebar({ isOpen, onClose }) {
                     />
                 </div>
 
+                {/* Botón de Inicio de Sesión (Solo móvil/tablet) */}
+                <button
+                    className="md:hidden flex items-center gap-2 bg-[#fa2d48] hover:bg-[#e02020] text-white text-[14px] font-semibold px-3 py-2.5 mb-2 rounded-md transition-all shadow-sm cursor-pointer w-full"
+                >
+                    <div className="bg-white/20 p-1 rounded-full">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                    </div>
+                    <span>Iniciar sesión</span>
+                </button>
+
                 {/* Enlaces de Navegación */}
                 <nav className="flex flex-col gap-0.5">
                     {navItems.map(({ icon, label, active }) => (

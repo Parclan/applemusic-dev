@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import TopBar from "./components/layout/TopBar";
 import Sidebar from "./components/layout/Sidebar";
-import BottomBanner from "./components/layout/BottomBanner";
+import BottomPlayer from "./components/layout/BottomPlayer";
+import FullScreenPlayer from "./components/layout/FullScreenPlayer";
 import HeroHeader from "./components/artist/HeroHeader";
 import LatestRelease from "./components/artist/LatestRelease";
 import TopSongs from "./components/artist/TopSongs";
@@ -17,29 +18,50 @@ export default function AppleMusic() {
   const [volume, setVolume] = useState(70);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [isFullScreen, setIsFullScreen] = useState(false);
+  const [currentTrack, setCurrentTrack] = useState({
+    id: 'default',
+    title: 'Song',
+    artist: 'Artist',
+    bg: musicFile
+  });
+  
   const audioRef = React.useRef(new Audio(musicFile));
 
   // Theme state initialized to system preference
   const [isDark, setIsDark] = useState(() => {
-    // Only access window in browser environment
     if (typeof window !== 'undefined') {
       return window.matchMedia('(prefers-color-scheme: dark)').matches;
     }
-    return true; // default fallback
+    return true;
   });
 
   // Listen for system theme changes
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-    // Handler for changes
     const handleChange = (e) => setIsDark(e.matches);
-
-    // Add listener
     mediaQuery.addEventListener('change', handleChange);
-
-    // Cleanup
     return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    
+    const handleTimeUpdate = () => setCurrentTime(audio.currentTime);
+    const handleLoadedMetadata = () => setDuration(audio.duration);
+    const handleEnded = () => setIsPlaying(false);
+
+    audio.addEventListener('timeupdate', handleTimeUpdate);
+    audio.addEventListener('loadedmetadata', handleLoadedMetadata);
+    audio.addEventListener('ended', handleEnded);
+
+    return () => {
+      audio.removeEventListener('timeupdate', handleTimeUpdate);
+      audio.removeEventListener('loadedmetadata', handleLoadedMetadata);
+      audio.removeEventListener('ended', handleEnded);
+    };
   }, []);
 
   // Sync volume with audio object
@@ -49,13 +71,26 @@ export default function AppleMusic() {
     }
   }, [volume]);
 
-  const togglePlay = () => {
+  const togglePlay = (track = null) => {
+    if (track && (!currentTrack || track.id !== currentTrack.id)) {
+      setCurrentTrack(track);
+      // In a real app we'd change audioRef.current.src here if we had different files
+      audioRef.current.play().catch(err => console.log("Audio play error:", err));
+      setIsPlaying(true);
+      return;
+    }
+
     if (isPlaying) {
       audioRef.current.pause();
     } else {
       audioRef.current.play().catch(err => console.log("Audio play error:", err));
     }
     setIsPlaying(!isPlaying);
+  };
+
+  const seek = (time) => {
+    audioRef.current.currentTime = time;
+    setCurrentTime(time);
   };
 
   return (
@@ -86,12 +121,12 @@ export default function AppleMusic() {
           {/* Contenido Principal (Perfil de Artista) */}
           <main className="flex-1 overflow-y-auto bg-[#f0f0f5] dark:bg-[#1a1a1c] transition-colors duration-300">
 
-            <HeroHeader artistName="BASSYY" isPlaying={isPlaying} togglePlay={togglePlay} />
+            <HeroHeader artistName="BASSYY" isPlaying={isPlaying} togglePlay={() => togglePlay(currentTrack || { title: "Song", artist: "Artist", bg: musicFile })} />
 
             {/* Sección Inferior: Lanzamientos y Canciones */}
             <div className="flex flex-col lg:flex-row gap-8 lg:gap-10 p-5 md:p-8 max-w-[1600px] mx-auto">
               <LatestRelease />
-              <TopSongs togglePlay={togglePlay} />
+              <TopSongs togglePlay={togglePlay} currentTrack={currentTrack} />
             </div>
 
             {/* Espaciador para scrolling cómodo */}
@@ -99,8 +134,32 @@ export default function AppleMusic() {
           </main>
         </div>
 
-        {/* Banner promocional inferior */}
-        <BottomBanner />
+        {/* Reproductor inferior (Reemplaza banner) */}
+        <BottomPlayer 
+          track={currentTrack}
+          isPlaying={isPlaying}
+          togglePlay={() => togglePlay()}
+          currentTime={currentTime}
+          duration={duration}
+          onOpenFull={() => setIsFullScreen(true)}
+          volume={volume}
+          setVolume={setVolume}
+        />
+
+        {/* Reproductor Pantalla Completa */}
+        {isFullScreen && (
+          <FullScreenPlayer 
+            track={currentTrack}
+            isPlaying={isPlaying}
+            togglePlay={() => togglePlay()}
+            currentTime={currentTime}
+            duration={duration}
+            onClose={() => setIsFullScreen(false)}
+            onSeek={seek}
+            volume={volume}
+            setVolume={setVolume}
+          />
+        )}
 
       </div>
     </div>
